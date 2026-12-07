@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
   Check,
   ChevronRight,
+  CloudUpload,
+  Code2,
   Copy,
+  Database,
   Github,
   Linkedin,
   Mail,
@@ -63,6 +67,7 @@ const projects: Array<{
 const tools = [
   { label: "Python", type: "Development", featured: true },
   { label: "JavaScript", type: "Development" },
+  { label: "C Programming", type: "Development" },
   { label: "Lua", type: "Development" },
   { label: "AI APIs", type: "AI & automation" },
   { label: "LLM integrations", type: "AI & automation" },
@@ -323,7 +328,20 @@ export default function Home() {
             <span className="tool-feature__type">Development</span>
           </motion.div>
           <div className="tool-grid">
-            {tools.slice(1).map((tool, index) => <div className="tool-chip" key={tool.label}><span className="tool-chip__index mono">0{index + 2}</span><strong>{tool.label}</strong><span>{tool.type}</span></div>)}
+            {tools.slice(1).map((tool, index) => <div className="tool-chip" key={tool.label}><span className="tool-chip__index mono">{String(index + 2).padStart(2, "0")}</span><strong>{tool.label}</strong><span>{tool.type}</span></div>)}
+          </div>
+        </div>
+        <div className="deployment-banner">
+          <div>
+            <h3>Full-Stack Deployment</h3>
+            <p>Taking web apps live, from the frontend and API to the database and hosting.</p>
+          </div>
+          <div className="deployment-banner__flow" aria-hidden="true">
+            <span><Code2 size={24} /></span>
+            <ArrowRight size={16} />
+            <span><Database size={24} /></span>
+            <ArrowRight size={16} />
+            <span><CloudUpload size={24} /></span>
           </div>
         </div>
       </section>
